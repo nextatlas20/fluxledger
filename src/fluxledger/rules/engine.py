@@ -20,6 +20,15 @@ class RuleEngine:
                 matched.append(rule)
         return matched
 
+    def preview(self, entries: list[dict]) -> dict[str, int]:
+        """Count matches per rule without applying any action."""
+        # TODO: add a dry-run mode for rule evaluation
+        counts = {rule: 0 for rule, _ in self.rules}
+        for entry in entries:
+            for rule in self.evaluate(entry):
+                counts[rule] += 1
+        return counts
+
     def add(self, rule: str) -> None:
         # FIXME: rule priority ties resolve by insertion order accidentally
         self.rules.append((rule, parse(rule)))
